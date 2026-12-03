@@ -85,4 +85,54 @@ while (again.ToLower() == "a")
     Console.WriteLine($"Pozice prvního minima: {posMin}");
     Console.WriteLine("==============================================");
     Console.WriteLine();
+    
+    // Výpočet a výpis Fibonacciho posloupnosti podle hodnoty max (hodnota max zůstává nezměněna)
+    Console.WriteLine("=============================");
+    if (max <= 0)
+    {
+        Console.WriteLine($"Pro nekladný počet prvků ({max}) nelze Fibonacciho posloupnost vygenerovat.");
     }
+    else if (max == 1)
+    {
+        Console.WriteLine($"Fibonacciho posloupnost (počet prvků: {max}):");
+        Console.WriteLine("0");
+    }
+    else
+    {
+        // Ošetření přetečení pro datový typ ulong (zvládne maximálně 94 členů)
+        int limit = max;
+        if (limit > 94)
+        {
+            Console.WriteLine($"Upozornění: Maximum ({max}) přesahuje rozsah typu ulong. Vypisuji prvních 94 členů.");
+            limit = 94;
+        }
+
+        Console.WriteLine($"Fibonacciho posloupnost (počet prvků: {limit}):");
+
+        ulong a = 0;
+        ulong b = 1;
+
+        Console.Write($"{a}, {b}");
+
+        for (int i = 2; i < limit; i++)
+        {
+            ulong next = a + b;
+            Console.Write($", {next}");
+            a = b;
+            b = next;
+        }
+        Console.WriteLine();
+    }
+    Console.WriteLine("=============================");
+
+    // Konec jádra konkrétního algoritmu
+
+    // Dotaz směrem k uživateli na opakování
+    Console.WriteLine();
+    Console.WriteLine();
+    Console.WriteLine("Pro opakování programu stiskněte klávesu a. Následně potvrďte klávesou Enter. ");
+    Console.WriteLine("Jakokouli jinou klávesou program ukončíte.");
+    Console.WriteLine();
+    Console.Write("Chcete program spustit znovu? ");
+    again = Console.ReadLine() ?? "";
+}
